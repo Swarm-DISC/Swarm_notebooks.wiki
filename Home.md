@@ -32,8 +32,10 @@ Experiment with using nbmake to benefit from parallelisation:
 pip install nbmake[html] pytest-xdist[psutil] jupyter-book
 pytest --numprocesses 2 --nbmake notebooks/*.ipynb --deselect=notebooks/04c1_Geomag-Ground-Data-FTP.ipynb 
 ```
-should store the executed state in jupyter-cache, then use
+should store the executed state in jupyter-cache? then use
 ```
 jupyter-book build .
 ````
 to build the book from the cache. Might need `jupyter-book clean .` to fix things between builds.
+
+Or should that be `pytest --numprocesses 2 --nbmake --overwrite` - does the cache not work?
