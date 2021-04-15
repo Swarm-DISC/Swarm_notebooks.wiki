@@ -8,7 +8,7 @@ This executes all notebooks in-place, overwriting the previous state of the outp
 
 Another option is [jupyter-cache](https://jupyter-cache.readthedocs.io/en/latest/index.html) (which caches the executed state in a separate location and intelligently determines if that needs to be updated) - this is used by [jupyter-book](https://jupyterbook.org/intro.html), which is in turn used by [nbmake](https://github.com/treebeardtech/nbmake). nbmake is a plugin for pytest, with possibility for parallel execution, and by using jupyter-book, offers some extra control on the generated notebook html [using notebook cell metadata](https://jupyterbook.org/content/execute.html?highlight=allow_error#dealing-with-code-that-raises-errors).
 
-Non-automated initial jupyter book is at https://vigilant-kirch-b18653.netlify.app - transitioning to swarm.magneticearth.org for permanent location.
+Currently transitioning display of notebooks to <https://swarm.magneticearth.org>
 
 Recipe to compile book locally:
 ```
