@@ -39,3 +39,8 @@ jupyter-book build .
 to build the book from the cache. Might need `jupyter-book clean .` to fix things between builds.
 
 Or should that be `pytest --numprocesses 2 --nbmake --overwrite` - does the cache not work?
+
+Push the book to Netlify:
+```
+netlify deploy --dir=_build/html
+```
