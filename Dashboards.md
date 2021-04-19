@@ -1,43 +1,26 @@
 Temporary recipe to serve dashboards:
 
+First store necessary vires credentials at ~/.viresclient.ini
+
+then:
+
 ```
-sudo docker pull smithara/swarm-vre-testing
 git clone https://github.com/Swarm-DISC/Swarm_notebooks.git
 cd Swarm_notebooks/
 git checkout staging
-export VIRES_TOKEN_STAGINGDISC="****"
-export VIRES_TOKEN="****"
 sudo docker run --rm -it \
   -p 5006:5006 \
-  -v ~/Swarm_notebooks:/home/jovyan \
-  -u jovyan \
-  -e VIRES_TOKEN=$VIRES_TOKEN \
-  -e VIRES_TOKEN_STAGING_DISC=$VIRES_TOKEN_STAGINGDISC \
-  smithara/swarm-vre-testing bash -c \
-    "
-    pip install --upgrade viresclient && \
-    viresclient set_token https://vires.services/ows $VIRES_TOKEN && \
-    viresclient set_token https://staging.viresdisc.vires.services/ows $VIRES_TOKEN_STAGING_DISC && \
-    viresclient set_default_server https://vires.services/ows && \
-    panel serve \
-      dashboards/00_Product-Availability.ipynb \
-      dashboards/02_GVO-Geomagnetic-Virtual-Observatories.ipynb \
-      --allow-websocket-origin=* \
-    "
-```
-Since credentials are already stored at `Swarm_notebooks/.viresclient.ini`, next time you can just run:
-```
-sudo docker run --rm -it \
-  -p 5006:5006 \
-  -v ~/Swarm_notebooks:/home/jovyan \
+  -v /home/groot:/home/jovyan \
   -u jovyan \
   smithara/swarm-vre-testing bash -c \
     "
     pip install --upgrade viresclient && \
     panel serve \
-      dashboards/00_Product-Availability.ipynb \
-      dashboards/02_GVO-Geomagnetic-Virtual-Observatories.ipynb \
+      Swarm_notebooks/dashboards/00_Product-Availability.ipynb \
+      Swarm_notebooks/dashboards/02_GVO-Geomagnetic-Virtual-Observatories.ipynb \
       --allow-websocket-origin=* \
+      --num-procs 0
+      --warm
     "
 ```
 
