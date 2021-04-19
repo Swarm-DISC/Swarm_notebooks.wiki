@@ -19,7 +19,7 @@ sudo docker run --rm -it \
       Swarm_notebooks/dashboards/00_Product-Availability.ipynb \
       Swarm_notebooks/dashboards/02_GVO-Geomagnetic-Virtual-Observatories.ipynb \
       --allow-websocket-origin=* \
-      --num-procs 0
+      --num-procs 0 \
       --warm
     "
 ```
