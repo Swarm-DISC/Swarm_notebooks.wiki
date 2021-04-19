@@ -40,3 +40,11 @@ sudo docker run --rm -it \
       --allow-websocket-origin=* \
     "
 ```
+
+Check https://panel.holoviz.org/user_guide/Deploy_and_Export.html#launching-a-server-on-the-commandline for `panel serve` options. In particular:
+```
+  --index INDEX         Path to a template to use for the site index
+  --num-procs N         Number of worker processes for an app. Using 0 will
+                        autodetect number of cores (defaults to 1)
+  --warm                Whether to execute scripts on startup to warm up the server.
+```
