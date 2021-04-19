@@ -27,18 +27,18 @@ docker run -v $(pwd):/home/jovyan -u root -e VIRES_TOKEN=$VIRES_TOKEN \
 	'
 ```
 
+Might need `jupyter-book clean .` to fix things between builds.
+
 Experiment with using nbmake to benefit from parallelisation:
 ```
 pip install nbmake[html] pytest-xdist[psutil] jupyter-book
-pytest --numprocesses 2 --nbmake notebooks/*.ipynb --deselect=notebooks/04c1_Geomag-Ground-Data-FTP.ipynb 
+pytest --numprocesses 2 --nbmake --overwrite notebooks/*.ipynb --deselect=notebooks/04c1_Geomag-Ground-Data-FTP.ipynb 
 ```
-should store the executed state in jupyter-cache? then use
+Note that we must overwrite the notebooks with the executed state rather than working in the jupyter-cache. Then use:
 ```
-jupyter-book build .
-````
-to build the book from the cache. Might need `jupyter-book clean .` to fix things between builds.
-
-Or should that be `pytest --numprocesses 2 --nbmake --overwrite` - does the cache not work?
+jupyter-book build --config _config-testing.yml .
+```
+to compile the book using the alternate config (which *does not execute* the books nor look at the jupyter-cache).
 
 Push the book to Netlify:
 ```
