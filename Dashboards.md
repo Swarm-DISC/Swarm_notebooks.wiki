@@ -25,3 +25,18 @@ sudo docker run --rm -it \
       --allow-websocket-origin=* \
     "
 ```
+Since credentials are already stored at `Swarm_notebooks/.viresclient.ini`, next time you can just run:
+```
+sudo docker run --rm -it \
+  -p 5006:5006 \
+  -v ~/Swarm_notebooks:/home/jovyan \
+  -u jovyan \
+  smithara/swarm-vre-testing bash -c \
+    "
+    pip install --upgrade viresclient && \
+    panel serve \
+      dashboards/00_Product-Availability.ipynb \
+      dashboards/02_GVO-Geomagnetic-Virtual-Observatories.ipynb \
+      --allow-websocket-origin=* \
+    "
+```
