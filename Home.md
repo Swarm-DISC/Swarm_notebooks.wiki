@@ -1,3 +1,7 @@
+## Strategies for testing
+
+Generally we want to: execute the notebooks against a certain environment (e.g. VRE; VRE-staging; latest), get notified where a notebook does not succeed running from top to bottom, build those notebooks (whether completed or not) into a jupyter-book to visually verify the result.
+
 ## Notes on scripted execution of notebooks
 
 Using [nbconvert](https://nbconvert.readthedocs.io/en/latest/execute_api.html):
